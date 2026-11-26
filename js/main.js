@@ -10,7 +10,6 @@
 
     liveStage: document.getElementById('liveStage'),
     liveCharDisplay: document.getElementById('liveCharDisplay'),
-    liveStateHint: document.getElementById('liveStateHint'),
     rawPacketBadge: document.getElementById('rawPacketBadge'),
 
     flowViewport: document.getElementById('flowViewport'),
@@ -124,15 +123,12 @@
     if (state.lastAction === 'interval') {
       els.liveCharDisplay.textContent = '✓';
       els.liveCharDisplay.classList.remove('is-empty');
-      els.liveStateHint.textContent = 'Interval received — show next sign';
     } else if (state.lastAction === 'space') {
       els.liveCharDisplay.textContent = '␣';
       els.liveCharDisplay.classList.remove('is-empty');
-      els.liveStateHint.textContent = 'Space added';
     } else if (state.lastAction === 'backspace') {
       els.liveCharDisplay.textContent = '⌫';
       els.liveCharDisplay.classList.remove('is-empty');
-      els.liveStateHint.textContent = 'Last letter removed';
     } else if (state.liveSign) {
       els.liveCharDisplay.textContent = state.liveSign;
       els.liveCharDisplay.classList.remove('is-empty');
@@ -141,15 +137,9 @@
         void els.liveCharDisplay.offsetWidth;
         els.liveCharDisplay.classList.add('bump');
       }
-      els.liveStateHint.textContent = state.pendingSign
-        ? `Holding "${state.pendingSign}" — waiting for interval`
-        : 'Show next gesture';
     } else {
       els.liveCharDisplay.textContent = 'Waiting for ESP32';
       els.liveCharDisplay.classList.add('is-empty');
-      els.liveStateHint.textContent = bluetooth.status === 'disconnected'
-        ? 'Connect via Bluetooth or open device list'
-        : 'Listening to ESP32 sensor stream...';
     }
 
     lastLiveSignRendered = state.liveSign;
